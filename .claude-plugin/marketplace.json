@@ -1,0 +1,16 @@
+{
+  "name": "pegasus4i",
+  "description": "Plugins from Pegasus4i for IBM i shops putting AI agents to work.",
+  "owner": {
+    "name": "Pegasus4i LLC",
+    "url": "https://pegasus4i.ai"
+  },
+  "plugins": [
+    {
+      "name": "pegasus4i-readiness",
+      "source": "./plugins/pegasus4i-readiness",
+      "description": "Read-only agent-readiness check for IBM i: security baseline, the four governance gates, and a portability snapshot, before any AI agent gets near the system of record.",
+      "version": "0.1.5"
+    }
+  ]
+}
