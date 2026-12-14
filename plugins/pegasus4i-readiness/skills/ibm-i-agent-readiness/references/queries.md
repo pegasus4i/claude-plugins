@@ -2,6 +2,21 @@
 
 Every query is a SELECT against IBM i SQL services. Verify column names against the shop's release and Technology Refresh before running. Replace `<APPLIB>`, `<APP_OWNER>` and `<AGENT_PROFILES>` with the values gathered in scoping.
 
+## 0. Scoping: who owns the application's data
+
+```sql
+-- The profile that owns most of the library's files is the application owner.
+-- The library object itself is often owned by a person; don't use that.
+SELECT owner, COUNT(DISTINCT system_object_name) AS files
+  FROM qsys2.object_privileges
+ WHERE system_object_schema = '<APPLIB>'
+   AND object_type = '*FILE'
+ GROUP BY owner
+ ORDER BY files DESC;
+```
+
+If more than one owner comes back, ask the user which is the application owner, and report files owned by the others in the baseline.
+
 ## 1. Baseline scan
 
 ```sql
@@ -96,9 +111,14 @@ SELECT entry_timestamp, qualified_job_name, user_name, remote_address, remote_po
 - Check whether the AI SQL Toolkit for IBM i is installed (it builds into the `DBSDK_V1` library):
 
 ```sql
-SELECT objname
-  FROM TABLE(qsys2.object_statistics('QSYS', '*LIB'))
- WHERE objname = 'DBSDK_V1';
+-- Look the library up through OBJECT_PRIVILEGES, not OBJECT_STATISTICS('QSYS', '*LIB'):
+-- on some systems that listing returns only one library, so a missing row would
+-- look like "not installed" when the library is there.
+SELECT DISTINCT system_object_name
+  FROM qsys2.object_privileges
+ WHERE system_object_schema = 'QSYS'
+   AND object_type = '*LIB'
+   AND system_object_name = 'DBSDK_V1';
 ```
 
   If it is, ask which of its functions are in use. Each one that reaches a model endpoint, a queue, a chat or messaging service, or PASE is an outbound path with an owner and an approval. Mark its support status `QUESTION` unless the shop has confirmed it for production.

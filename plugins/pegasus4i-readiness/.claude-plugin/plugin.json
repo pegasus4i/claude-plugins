@@ -1,6 +1,6 @@
 {
   "name": "pegasus4i-readiness",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Read-only agent-readiness check for IBM i: security baseline, the four governance gates, and a portability snapshot, before any AI agent gets near the system of record.",
   "author": {
     "name": "Pegasus4i LLC",
