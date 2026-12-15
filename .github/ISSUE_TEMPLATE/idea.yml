@@ -1,0 +1,16 @@
+name: An idea
+description: Something the check should look at, or a way to make the report clearer.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Don't include anything from your own system.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should the check do, and why would it help an IBM i shop?
+    validations:
+      required: true

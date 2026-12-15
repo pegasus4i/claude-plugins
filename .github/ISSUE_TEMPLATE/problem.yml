@@ -1,0 +1,28 @@
+name: Something didn't work
+description: A query failed, a step was wrong, or the report said something it shouldn't.
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Don't paste query results, profile names, library names, IP addresses or anything else from your system. Describe what happened in general terms. If you need to show us your results, use the private form instead: https://pegasus4i.ai/contact.html?topic=readiness-feedback
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: Shown in your assistant's plugin list, for example 0.1.6.
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: IBM i release and Technology Refresh
+      description: For example 7.5 TR6. Leave blank if you'd rather not say.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Which step or query, what you expected, and what you got. No system details.
+    validations:
+      required: true
